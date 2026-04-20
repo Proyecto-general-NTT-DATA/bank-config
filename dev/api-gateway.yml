@@ -1,3 +1,42 @@
 spring:
   application:
     name: api-gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+      routes:
+        - id: msvc-auth
+          uri: lb://msvc-auth
+          predicates:
+            - Path=/api/auth/**
+        - id: msvc-customer
+          uri: lb://msvc-customer
+          predicates:
+            - Path=/api/customers
+        - id: msvc-account
+          uri: lb://msvc-account
+          predicates:
+            - Path=/api/accounts/**
+        - id: msvc-transfer
+          uri: lb://msvc-transfer
+          predicates:
+            - Path=/api/transfers/**
+        - id: msvc-debit-card
+          uri: lb://msvc-debit-card
+          predicates:
+            - Path=/api/debit-cards/**
+        - id: msvc-credit
+          uri: lb://msvc-credit
+          predicates:
+            - Path=/api/credits/**
+        - id: msvc-credit-card
+          uri: lb://msvc-credit-card
+          predicates:
+            - Path=/api/credit-cards/**
+        - id: msvc-yanki-wallet
+          uri: lb://msvc-yanki-wallet
+          predicates:
+            - Path=/api/yanki-wallets/**
+      default-filters: TokenRelay
